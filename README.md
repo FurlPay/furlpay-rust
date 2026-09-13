@@ -1,5 +1,8 @@
 # Furlpay Rust SDK
 
+![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
+![Zero dependencies](https://img.shields.io/badge/Zero%20dependencies-4C1?style=flat-square)
+
 Official Furlpay server-side SDK for Rust — stablecoin payments, wallets, and webhook signature verification.
 
 **Zero dependencies.** HMAC-SHA256 is implemented in pure Rust, so webhook verification needs no OpenSSL. The HTTP transport is intentionally left to the integrator — bring `reqwest`, `ureq`, or anything else.
