@@ -6,6 +6,11 @@
 
 mod sha256;
 
+#[cfg(feature = "reqwest")]
+mod client;
+#[cfg(feature = "reqwest")]
+pub use client::{Client, ClientError};
+
 use std::time::{SystemTime, UNIX_EPOCH};
 
 const TOLERANCE_SECONDS: i64 = 300;

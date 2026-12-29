@@ -10,10 +10,16 @@ readme = "README.md"
 keywords = ["payments", "stablecoin", "fintech", "webhooks", "solana"]
 categories = ["api-bindings", "finance", "cryptography"]
 
+[features]
+default = []
+reqwest = ["dep:reqwest", "dep:serde_json"]
+
 [dependencies]
 # Pure-Rust HMAC-SHA256 so webhook verification needs no OpenSSL.
-# (HTTP client left to the integrator; enable the `reqwest` feature for a
-# batteries-included client.)
+# The default build stays zero-dependency; the optional `reqwest` feature
+# adds the batteries-included HTTP client.
+reqwest = { version = "0.12", optional = true, default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde_json = { version = "1", optional = true }
 
 [lib]
 name = "furlpay"
