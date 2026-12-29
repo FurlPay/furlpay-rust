@@ -5,7 +5,7 @@
 
 Official Furlpay server-side SDK for Rust — stablecoin payments, wallets, and webhook signature verification.
 
-**Zero dependencies.** HMAC-SHA256 is implemented in pure Rust, so webhook verification needs no OpenSSL. The HTTP transport is intentionally left to the integrator — bring `reqwest`, `ureq`, or anything else.
+**Zero dependencies by default.** HMAC-SHA256 is implemented in pure Rust, so webhook verification needs no OpenSSL. Enable the optional `reqwest` feature for a batteries-included HTTP client, or bring your own transport.
 
 ## Install
 
@@ -32,6 +32,20 @@ Sign payloads (useful for testing your own endpoint):
 ```rust
 let header = furlpay::sign_payload(r#"{"type":"payment.settled"}"#, "whsec_...", None);
 ```
+
+## HTTP client (optional)
+
+```sh
+cargo add furlpay --features reqwest
+```
+
+```rust
+let client = furlpay::Client::new("sk_...");
+let wallet = client.wallets_retrieve()?;
+let quote = client.swaps_quote(serde_json::json!({"from": "USDC", "to": "USDT", "amount": "10"}))?;
+```
+
+Methods: `wallets_retrieve`, `wallets_transfer`, `investing_create_order`, `swaps_quote`. They take and return `serde_json::Value`, mirroring the Go SDK surface. Use `Client::with_base_url` to point at another environment.
 
 ## Other SDKs
 
